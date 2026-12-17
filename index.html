@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あさりクリーニング店｜大切な服を、丁寧に仕上げます。</title>
+<style>
+  :root {
+    --ink: #2b2b2b;
+    --sub: #6b6b6b;
+    --line: #2b2b2b;
+    --paper: #fbfaf8;
+    --mist: #eeeeec;
+    --mincho: "Hiragino Mincho ProN", "Yu Mincho", "游明朝", "MS PMincho", serif;
+    --sans: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 2;
+    letter-spacing: 0.08em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-break: strict;
+    -webkit-font-smoothing: antialiased;
+  }
+  .section-title, .lead, .review p, .service-card p, .fv__intro { text-wrap: balance; }
+  .fv__copy span { white-space: nowrap; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- FV ---------- */
+  .fv {
+    position: relative;
+    min-height: 100vh;
+    background: url("images/fv.jpg") center / cover no-repeat;
+    overflow: hidden;
+  }
+  .fv::before {
+    display: none;
+  }
+  .fv__inner {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 56px 6vw;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-rows: auto 1fr auto;
+  }
+  .brand-vertical {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    writing-mode: vertical-rl;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: #000;
+    font-weight: 500;
+    align-self: start;
+    justify-self: start;
+    padding-top: 4px;
+  }
+  .fv__copy {
+    grid-column: 1;
+    grid-row: 2;
+    writing-mode: vertical-rl;
+    font-family: var(--mincho);
+    font-size: clamp(24px, 3.2vw, 42px);
+    font-weight: 400;
+    color: #2b2b2b;
+    letter-spacing: 0.22em;
+    line-height: 2.2;
+    align-self: center;
+    justify-self: start;
+    margin-left: 48px;
+  }
+  .fv__copy span { display: block; }
+  .fv__intro {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    align-self: end;
+    text-align: right;
+    font-size: 14px;
+    color: #000;
+    font-weight: 500;
+    max-width: 340px;
+    line-height: 2.1;
+    margin-bottom: 40px;
+    text-wrap: balance;
+  }
+  .fv__cta {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+    justify-self: end;
+    margin-right: 6%;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-block;
+    padding: 16px 44px;
+    border: 1px solid #000;
+    background: rgba(255,255,255,0.35);
+    color: #000;
+    font-family: var(--mincho);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    border-radius: 0;
+    cursor: pointer;
+    transition: background-color 0.5s ease, color 0.5s ease, letter-spacing 0.5s ease, box-shadow 0.5s ease;
+  }
+  .btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+    letter-spacing: 0.26em;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 160px 8vw; }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--sub);
+    margin-bottom: 18px;
+  }
+  .section-title {
+    font-family: var(--mincho);
+    font-weight: 400;
+    font-size: clamp(22px, 2.4vw, 30px);
+    letter-spacing: 0.16em;
+    line-height: 1.9;
+    margin-bottom: 28px;
+  }
+  .lead { font-size: 15px; color: var(--sub); max-width: 460px; }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8vw;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .row + .row { margin-top: 160px; }
+  .row.reverse .row__img { order: 2; }
+  .row__img img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: saturate(0.9);
+  }
+  .row__text { max-width: 440px; }
+  .row.reverse .row__text { justify-self: end; }
+
+  /* ---------- Services ---------- */
+  .services { background: var(--mist); }
+  .services__inner { max-width: 1000px; margin: 0 auto; }
+  .services__head { text-align: center; margin-bottom: 72px; }
+  .service-card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 8%;
+    border: 1px solid rgba(43,43,43,0.25);
+    background: var(--paper);
+  }
+  .service-card h3 {
+    font-family: var(--mincho);
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: 0.16em;
+    margin-bottom: 20px;
+  }
+  .service-card p { font-size: 15px; color: var(--sub); }
+
+  /* ---------- Reviews ---------- */
+  .reviews { max-width: 1000px; margin: 0 auto; }
+  .reviews__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 64px;
+  }
+  .review { border-top: 1px solid var(--line); padding-top: 28px; }
+  .review__stars { color: #b59a6a; letter-spacing: 0.2em; font-size: 14px; margin-bottom: 12px; }
+  .review p { font-size: 15px; color: var(--sub); }
+
+  /* ---------- Map ---------- */
+  .map { background: var(--paper); }
+  .map__inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+  .map__frame {
+    margin-top: 56px;
+    width: 100%;
+    line-height: 0;
+  }
+  .map__frame iframe { width: 100%; height: 450px; border: 0; }
+  .map__btn-wrap { margin-top: 36px; }
+
+  /* ---------- Store info ---------- */
+  .info { background: var(--mist); }
+  .info__inner { max-width: 760px; margin: 0 auto; }
+  .info dl {
+    margin-top: 56px;
+    border-top: 1px solid var(--line);
+  }
+  .info__row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 24px;
+    padding: 26px 0;
+    border-bottom: 1px solid rgba(43,43,43,0.2);
+    font-size: 15px;
+  }
+  .info__row dt { font-family: var(--mincho); letter-spacing: 0.14em; }
+  .info__row dd { color: var(--sub); }
+
+  footer {
+    padding: 56px 8vw;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--sub);
+    background: var(--paper);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .row { grid-template-columns: 1fr; gap: 48px; }
+    .row.reverse .row__img { order: 0; }
+    .row.reverse .row__text { justify-self: start; }
+    .row + .row { margin-top: 110px; }
+    section { padding: 120px 7vw; }
+    .reviews__list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .fv { min-height: 100svh; background-position: 62% center; }
+    .fv::before {
+      display: none;
+    }
+    .fv__inner {
+      min-height: 100svh;
+      padding: 36px 6vw 40px;
+      grid-template-columns: 28px 1fr;
+      grid-template-rows: auto auto auto 1fr;
+      column-gap: 14px;
+    }
+    .brand-vertical { grid-column: 1; grid-row: 1 / 3; font-size: 10px; }
+    .fv__intro {
+      grid-column: 1 / 3; grid-row: 3;
+      justify-self: start; align-self: end; text-align: left;
+      font-size: 13px; max-width: none;
+      margin: 0 0 24px;
+    }
+    .fv__copy {
+      grid-column: 1 / 3; grid-row: 2;
+      margin-left: 0;
+      justify-self: start;
+      font-size: 24px;
+      align-self: start;
+      line-height: 2.1;
+      margin-top: 24px;
+      max-height: 60vh;
+    }
+    .fv__cta { grid-column: 1 / 3; grid-row: 4; justify-self: start; align-self: end; margin: 0; }
+    .btn { padding: 14px 32px; font-size: 14px; }
+    .map__frame iframe { height: 340px; }
+    .info__row { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ FV ============ -->
+<div class="fv">
+  <div class="fv__inner">
+    <p class="brand-vertical">クリーニング　あさりクリーニング店</p>
+
+    <h1 class="fv__copy">
+      <span>大切な服を、</span>
+      <span>丁寧に仕上げます。</span>
+    </h1>
+
+    <p class="fv__intro">
+      地域に寄り添い、ひとつひとつの衣類と向き合う。<br>
+      日々の一着から大切な品まで、安心してお預けください。
+    </p>
+
+    <div class="fv__cta">
+      <a class="btn" href="#info">店舗情報を見る</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Section 1 (画像：左) ============ -->
+<section>
+  <div class="row">
+    <div class="row__img">
+      <img src="images/img01.jpg" alt="丁寧に手入れされた衣類のイメージ">
+    </div>
+    <div class="row__text">
+      <p class="section-label">CONCEPT</p>
+      <h2 class="section-title">衣類を、<br>いちばん大切に。</h2>
+      <p class="lead">
+        素材や汚れの状態を見極めながら、ひとつずつ丁寧に仕上げます。<br>
+        清潔で心地よい毎日を、確かな仕上がりで支えます。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Section 2 (画像：右) ============ -->
+<section style="padding-top:0;">
+  <div class="row reverse">
+    <div class="row__img">
+      <img src="images/img02.jpg" alt="仕上がった衣類のイメージ">
+    </div>
+    <div class="row__text">
+      <p class="section-label">FEATURE</p>
+      <h2 class="section-title">地域に愛される、<br>身近なお店です。</h2>
+      <p class="lead">
+        ご近所の皆さまに気軽にご利用いただけるよう、<br>
+        親しみやすさと安心感を大切に店頭でお迎えしています。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Section 3 (画像：左) ============ -->
+<section style="padding-top:0;">
+  <div class="row">
+    <div class="row__img">
+      <img src="images/img03.jpg" alt="店内・お手入れのイメージ">
+    </div>
+    <div class="row__text">
+      <p class="section-label">CARE</p>
+      <h2 class="section-title">ひと手間の、<br>確かな品質。</h2>
+      <p class="lead">
+        衣類の状態に合わせた丁寧な仕上げで、<br>
+        大切な服をいつまでも美しく保ちます。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 有ればいいなと思うサービス（画像なし） ============ -->
+<section class="services">
+  <div class="services__inner">
+    <div class="services__head">
+      <p class="section-label">SERVICE IDEA</p>
+      <h2 class="section-title">有ればいいなと思うサービス</h2>
+    </div>
+    <div class="service-card">
+      <h3>衣替え・衣類整理サポートサービス</h3>
+      <p>
+        季節の変わり目に、冬物や夏物などの衣類をまとめて整理できるサービスです。
+        クリーニング後の衣類を種類や季節ごとに分類し、次のシーズンまで保管しやすい状態でお返しすることで、
+        ご自宅での衣類整理の負担を軽減します。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 口コミ ============ -->
+<section style="padding-top:0;">
+  <div class="reviews">
+    <p class="section-label" style="text-align:center;">VOICE</p>
+    <h2 class="section-title" style="text-align:center;">お客さまの声</h2>
+    <div class="reviews__list">
+      <div class="review">
+        <p class="review__stars">★★★★★</p>
+        <p>
+          某クリーニング店が持ち込みをしていました。それだけ信頼があるのかと思い洗濯物を出しました。
+          嬉しい誤算で近くなら配達もしてくれます。自転車に乗れないため凄く助かります。
+        </p>
+      </div>
+      <div class="review">
+        <p class="review__stars">★★★★★</p>
+        <p>
+          仕事が丁寧なお店です。安心して洗濯物を預けられます。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ マップ ============ -->
+<section class="map" style="padding-top:0;">
+  <div class="map__inner">
+    <p class="section-label">ACCESS</p>
+    <h2 class="section-title">アクセス</h2>
+    <div class="map__frame">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3019.426803901872!2d140.7766710755379!3d40.81858803108423!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f9b9e5ad4d84889%3A0x799ff6afa53e3634!2z44GC44GV44KK44Kv44Oq44O844OL44Oz44Kw5bqX!5e0!3m2!1sja!2sjp!4v1797470343859!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="あさりクリーニング店の地図"></iframe>
+    </div>
+    <div class="map__btn-wrap">
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%81%95%E3%82%8A%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E5%BA%97+%E9%9D%92%E6%A3%AE%E7%9C%8C%E9%9D%92%E6%A3%AE%E5%B8%82%E4%BD%83%EF%BC%92%E4%B8%81%E7%9B%AE%EF%BC%98%E2%88%92%EF%BC%92%EF%BC%90" target="_blank" rel="noopener">地図を開く</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 店舗情報 ============ -->
+<section class="info" id="info">
+  <div class="info__inner">
+    <p class="section-label" style="text-align:center;">INFORMATION</p>
+    <h2 class="section-title" style="text-align:center;">店舗情報</h2>
+    <dl>
+      <div class="info__row">
+        <dt>店名</dt>
+        <dd>あさりクリーニング店</dd>
+      </div>
+      <div class="info__row">
+        <dt>住所</dt>
+        <dd>青森県青森市佃2丁目8−20</dd>
+      </div>
+      <div class="info__row">
+        <dt>電話番号</dt>
+        <dd>017-743-3808</dd>
+      </div>
+      <div class="info__row">
+        <dt>定休日</dt>
+        <dd>年中無休</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <p>あさりクリーニング店</p>
+</footer>
+
+</body>
+</html>
